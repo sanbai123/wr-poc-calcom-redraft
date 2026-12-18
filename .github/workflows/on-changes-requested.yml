@@ -1,11 +1,10 @@
 name: Changes Requested
 
 on:
-  pull_request_review:
+  pull_request:
 
 jobs:
   save-context:
-    if: github.event.review.state == 'changes_requested'
     runs-on: ubuntu-latest
     steps:
       - name: Save PR number to context.json
