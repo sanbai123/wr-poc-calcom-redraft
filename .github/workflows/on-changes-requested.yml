@@ -1,0 +1,19 @@
+name: Changes Requested
+
+on:
+  pull_request_review:
+
+jobs:
+  save-context:
+    if: github.event.review.state == 'changes_requested'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save PR number to context.json
+        run: |
+          echo "{
+            \"pr_number\": ${{ github.event.pull_request.number }}
+          }" >> context.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context.json
+          path: context.json
